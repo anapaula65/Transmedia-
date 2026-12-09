@@ -1,0 +1,347 @@
+index
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>El mundo que borró a la mitad de su población — Afganistán 2021–2026</title>
+<meta name="description" content="Producto transmedia sobre la situación de las mujeres y niñas en Afganistán. Reel, informe escrito y tablero de verificación de datos con fuentes de ONU Mujeres, UNICEF y OIT." />
+<style>
+  :root{
+    --paper:#ffffff;
+    --ink:#111111;
+    --ink-soft:#333333;
+    --line:#d8d8d8;
+    --blue:#1a3a6b;
+    --gold:#8a6d1f;
+    --soft:#f6f6f3;
+    --bar-blue:#1a3a6b;
+    --bar-gold:#8a6d1f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:36px 22px 60px}
+  p{margin:0 0 18px}
+  a{color:var(--blue)}
+
+  /* Encabezado */
+  .kicker{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.74rem;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold);
+    margin:0 0 10px;
+  }
+  h1{
+    font-size:clamp(1.8rem,4.5vw,2.6rem);
+    line-height:1.12;font-weight:700;color:var(--blue);
+    margin:0 0 10px;
+  }
+  .subhead{
+    font-style:italic;color:var(--ink-soft);font-size:1.02rem;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;margin-bottom:28px;
+  }
+
+  /* Dato canónico destacado */
+  .dato{
+    background:var(--soft);
+    border-left:4px solid var(--blue);
+    padding:20px 24px;
+    margin:0 0 36px;
+    font-size:1.08rem;
+    line-height:1.55;
+  }
+  .dato strong{color:var(--blue)}
+
+  /* Secciones */
+  h2{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.82rem;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--gold);
+    margin:44px 0 14px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+
+  /* Reel incrustado */
+  .reel{
+    position:relative;width:100%;max-width:340px;
+    aspect-ratio:9/16;
+    margin:0 auto 14px;
+    background:#000;border-radius:12px;overflow:hidden;
+  }
+  .reel iframe{width:100%;height:100%;border:0;display:block}
+  .reel-nota{
+    text-align:center;font-size:.85rem;color:var(--ink-soft);
+    font-style:italic;margin:0 0 20px;
+  }
+
+  /* Texto del informe */
+  .informe p{margin-bottom:18px}
+  .informe h3{
+    font-family:Georgia,serif;
+    font-size:1.15rem;color:var(--blue);
+    margin:26px 0 10px;font-style:italic;
+  }
+
+  /* ====== TABLERO DE VERIFICACIÓN (PIEZA 3) ====== */
+  .tablero{
+    border:2px solid var(--blue);
+    padding:24px 22px 18px;
+    margin:10px 0 20px;
+    background:var(--paper);
+  }
+  .tablero .et-pieza{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.7rem;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);
+    margin:0 0 8px;
+  }
+  .tablero h3{
+    font-family:Georgia,serif;
+    font-size:1.35rem;color:var(--blue);
+    margin:0 0 6px;font-style:italic;
+  }
+  .tablero .intro{
+    font-size:.95rem;color:var(--ink-soft);
+    margin:0 0 20px;
+  }
+
+  /* Gráfico de barras simple */
+  .grafico{margin:0 0 24px}
+  .grafico .titulo-g{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.8rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink-soft);
+    margin:0 0 12px;
+  }
+  .barra-grupo{margin-bottom:14px}
+  .barra-label{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.82rem;color:var(--ink);
+    margin:0 0 4px;
+    display:flex;justify-content:space-between;
+  }
+  .barra-label span:last-child{font-weight:700;color:var(--blue)}
+  .barra-fondo{
+    background:var(--soft);
+    height:22px;border-radius:3px;overflow:hidden;
+  }
+  .barra-relleno{
+    height:100%;border-radius:3px;
+    background:var(--bar-blue);
+  }
+  .barra-relleno.gold{background:var(--bar-gold)}
+  .grafico .fuente-g{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.72rem;color:var(--ink-soft);
+    font-style:italic;margin:6px 0 0;
+  }
+
+  /* Tabla de datos */
+  .tabla-wrap{overflow-x:auto;margin-bottom:12px}
+  table{
+    width:100%;border-collapse:collapse;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.86rem;line-height:1.45;
+  }
+  th,td{
+    text-align:left;padding:10px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{
+    background:var(--soft);color:var(--blue);
+    font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;
+  }
+  td:first-child{font-weight:600;color:var(--ink-soft)}
+  td a{color:var(--blue);text-decoration:underline}
+
+  /* Nota metodológica */
+  .metodo{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.78rem;color:var(--ink-soft);
+    background:var(--soft);
+    padding:14px 16px;border-left:3px solid var(--gold);
+    margin:18px 0 0;line-height:1.55;
+  }
+  .metodo strong{color:var(--ink)}
+
+  /* Pregunta abierta */
+  .pregunta{
+    background:var(--blue);color:#fff;
+    padding:28px 26px;margin:44px 0 30px;border-radius:6px;
+  }
+  .pregunta p{
+    font-size:1.2rem;line-height:1.45;font-style:italic;margin:0;
+  }
+  .pregunta .et{
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.7rem;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:#c9d6ea;margin:0 0 10px;font-style:normal;
+  }
+
+  /* Acción */
+  .accion ul{margin:0 0 18px;padding-left:22px}
+  .accion li{margin-bottom:10px}
+
+  /* Pie */
+  footer{
+    margin-top:48px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:.78rem;color:var(--ink-soft);line-height:1.6;
+  }
+  footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <p class="kicker">Comunicación en Ciencia de Datos · Producto transmedia</p>
+  <h1>El mundo que borró a la mitad de su población</h1>
+  <p class="subhead">Tres piezas sobre Afganistán, 2021–2026 · Reel, informe escrito y tablero de verificación</p>
+
+  <div class="dato">
+    <strong>Más de 100 decretos. 2,6 millones de niñas sin escuela. 920 millones de dólares perdidos.</strong>
+    Todo documentado por Naciones Unidas. Nada de esto es una opinión.
+  </div>
+
+  <!-- ============ PIEZA 1: REEL ============ -->
+  <h2>Pieza 1 · El Reel (impacto)</h2>
+  <div class="reel">
+    <iframe
+      src="https://www.instagram.com/reel/DgvkIAAPXC5/embed/"
+      title="Reel: 100 decretos para desaparecer"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+  <p class="reel-nota">Reel publicado en Instagram. Si no carga, puedes verlo directamente en <a href="https://www.instagram.com/anapaula08711/reel/DgvkIAAPXC5/" target="_blank" rel="noopener">este enlace</a>.</p>
+
+  <!-- ============ PIEZA 2: INFORME ESCRITO ============ -->
+  <h2>Pieza 2 · Informe escrito (contexto)</h2>
+  <div class="informe">
+
+    <h3>La generación que aprendió a leer y nunca volvió al aula</h3>
+
+    <p>En septiembre de 2021, las escuelas secundarias de Afganistán cerraron sus puertas a las niñas. No fue una medida temporal por una emergencia, ni una interrupción que se resolvería con el próximo ciclo escolar. Fue el inicio de un sistema. Hoy, cinco años después, más de 2,6 millones de niñas afganas han sido privadas de la educación secundaria, y Afganistán se mantiene como el único país del mundo donde el acceso a la educación más allá de la primaria está formalmente prohibido para las mujeres y las niñas.</p>
+
+    <p>La cifra no es una fotografía estática. En 2024, Naciones Unidas estimó que si la prohibición continuaba hasta 2030, el país perdería más de 20.000 profesoras y 5.400 trabajadoras de la salud, justo los perfiles que sostienen cualquier sistema educativo y sanitario mínimamente funcional. Lo que se cerró en 2021 no fue solo un aula: fue la cadena de transmisión de conocimiento de una generación a la siguiente.</p>
+
+    <p>Detrás de la estadística hay un mecanismo legal. Desde la toma del poder en agosto de 2021, las autoridades de facto han emitido más de 100 decretos dirigidos específicamente contra mujeres y niñas, institucionalizando la discriminación y despojándolas de derechos fundamentales. En 2026, dos decretos profundizaron el borrado: el Decreto 12 eliminó formalmente la igualdad legal entre hombres y mujeres, y estableció que un esposo solo es penalmente responsable por violencia dentro del matrimonio si causa lesiones graves y visibles, debiendo la esposa probarlo en un tribunal acompañada de su tutor masculino, que puede ser el propio agresor. El Decreto 18 conservó el derecho unilateral del hombre al divorcio mientras hizo mucho más difícil para la mujer salir de un matrimonio, y permitió implícitamente el matrimonio infantil.</p>
+
+    <p>El impacto no se limita al ámbito legal. La reclusión tiene consecuencias medibles sobre la salud mental. Según una encuesta de ONU Mujeres realizada a 3.200 mujeres afganas, siete de cada diez describen su salud mental como “mala” o “muy mala”, más de la mitad solo salen de casa una o dos veces al mes, y casi tres cuartas partes se sienten inseguras al salir sin un tutor masculino. La pérdida sistemática de derechos, libertades y oportunidades, señala el informe, ha desencadenado una crisis de salud mental entre mujeres y niñas.</p>
+
+    <p>Hay también un costo económico que el país entero paga. Solo el 7% de las mujeres afganas está empleada, frente al 84% de los hombres. La exclusión laboral femenina acumulada entre 2024 y 2026 representa una pérdida estimada de 920 millones de dólares, equivalente al 5,8% del PIB. La paradoja es brutal: mientras la necesidad alcanza su punto máximo, la ayuda internacional que sostiene a las organizaciones de mujeres se reduce. Más de la mitad de las organizaciones encuestadas por ONU Mujeres en 2026 reportaron recortes de financiamiento, y dos tercios tenían seis meses o menos de fondos para operar.</p>
+
+    <p>La representante de ONU Mujeres en Afganistán, Susan Ferguson, lo formuló sin rodeos en agosto de 2026: “En el momento preciso en que las mujeres afganas más necesitan ese apoyo, se les está retirando”.</p>
+
+    <p>Los datos prueban la devastación. No explican por qué el mundo está mirando hacia otro lado justo ahora. Esa pregunta queda abierta.</p>
+
+  </div>
+
+  <!-- ============ PIEZA 3: TABLERO DE VERIFICACIÓN ============ -->
+  <h2>Pieza 3 · Tablero de verificación de datos</h2>
+
+  <div class="tablero">
+    <p class="et-pieza">Pieza 3 · Verificación</p>
+    <h3>Las cifras, con su fuente</h3>
+    <p class="intro">Esta pieza no repite el Reel ni el informe: su función es <strong>verificar</strong>. Aquí están los datos que sostienen las otras dos piezas, con enlace a la fuente primaria y una visualización que resume la evidencia.</p>
+
+    <!-- Gráfico de barras simple -->
+    <div class="grafico">
+      <p class="titulo-g">Brecha de empleo en Afganistán (2026)</p>
+
+      <div class="barra-grupo">
+        <div class="barra-label"><span>Hombres</span><span>84%</span></div>
+        <div class="barra-fondo"><div class="barra-relleno" style="width:84%"></div></div>
+      </div>
+
+      <div class="barra-grupo">
+        <div class="barra-label"><span>Mujeres</span><span>7%</span></div>
+        <div class="barra-fondo"><div class="barra-relleno gold" style="width:7%"></div></div>
+      </div>
+
+      <p class="fuente-g">Fuente: ONU Mujeres / OIT (2026). Participación laboral femenina frente a masculina.</p>
+    </div>
+
+    <!-- Tabla de datos con enlaces a fuentes -->
+    <div class="tabla-wrap">
+      <table>
+        <thead>
+          <tr><th>Dato</th><th>Cifra</th><th>Fuente primaria</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Decretos contra mujeres y niñas</td>
+            <td>Más de 100</td>
+            <td>ONU Mujeres (2026) · <a href="https://www.unwomen.org/" target="_blank" rel="noopener">unwomen.org</a></td>
+          </tr>
+          <tr>
+            <td>Niñas privadas de secundaria</td>
+            <td>2,6 millones</td>
+            <td>UNICEF (2026) · <a href="https://www.unicef.org/" target="_blank" rel="noopener">unicef.org</a></td>
+          </tr>
+          <tr>
+            <td>Participación laboral femenina</td>
+            <td>7% (vs. 84% hombres)</td>
+            <td>ONU Mujeres / OIT (2026) · <a href="https://www.ilo.org/" target="_blank" rel="noopener">ilo.org</a></td>
+          </tr>
+          <tr>
+            <td>Pérdida económica 2024–2026</td>
+            <td>920 millones USD (5,8% PIB)</td>
+            <td>ONU Mujeres (2026) · <a href="https://www.unwomen.org/" target="_blank" rel="noopener">unwomen.org</a></td>
+          </tr>
+          <tr>
+            <td>Mujeres con salud mental “mala” o “muy mala”</td>
+            <td>7 de cada 10</td>
+            <td>UN Women, encuesta 2026 · <a href="https://www.unwomen.org/" target="_blank" rel="noopener">unwomen.org</a></td>
+          </tr>
+          <tr>
+            <td>Organizaciones de mujeres con recortes de fondos</td>
+            <td>Más de 2/3</td>
+            <td>UN Women (2026) · <a href="https://www.unwomen.org/" target="_blank" rel="noopener">unwomen.org</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="metodo"><strong>Nota metodológica:</strong> las cifras provienen de informes públicos de ONU Mujeres, UNICEF, OIT y UN Women (2026). Cada dato está enlazado a la organización que lo publicó. Esta pieza no interpreta los datos: solo los ordena y los deja verificables. La interpretación está en el Reel (Pieza 1) y en el informe escrito (Pieza 2).</p>
+  </div>
+
+  <!-- ============ PREGUNTA ABIERTA ============ -->
+  <div class="pregunta">
+    <p class="et">La pregunta que el dato no responde</p>
+    <p>Si los datos prueban la devastación, ¿por qué el financiamiento humanitario para las mujeres afganas está disminuyendo justo ahora?</p>
+  </div>
+
+  <!-- ============ ACCIÓN ============ -->
+  <h2>Qué puedes hacer</h2>
+  <div class="accion">
+    <ul>
+      <li>Comparte el Reel para que el dato llegue a más personas.</li>
+      <li>Lee y cita el informe escrito cuando hables del tema.</li>
+      <li>Usa el tablero de verificación para citar las fuentes primarias.</li>
+      <li>Si trabajas en cooperación o política pública, pregunta por qué se recortan los fondos.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <strong>Fuentes:</strong> ONU Mujeres (2026), UNICEF (2026), OIT (2026), UN Women, encuesta a 3.200 mujeres afganas (2026), Human Rights Watch (2026).<br>
+    <strong>Autor:</strong> Ana Paula González Gómez · <strong>Curso:</strong> Comunicación en Ciencia de Datos<br>
+    Producto transmedia · Las cifras provienen de informes públicos. Verificar enlaces antes de citar.
+  </footer>
+
+</main>
+</body>
+</html>
